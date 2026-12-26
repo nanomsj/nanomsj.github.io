@@ -29,7 +29,9 @@
     "react-helmet": "^6.1.0",
     "react-reveal": "^1.2.2",
     "react-tilt": "^0.1.4",
+    "remark-parse": "6.0.3",
     "sass": "^1.49.0",
+    "unified": "8.4.2",
     "uuid": "^8.3.2"
   },
   "devDependencies": {

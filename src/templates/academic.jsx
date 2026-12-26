@@ -176,10 +176,12 @@ function Background() {
 const categories = [
   ...new Set(['All', 'Paper Reading', ...posts.map((post) => post.category || 'Notes')]),
 ];
+const homeLimit = 6;
 
 export function Blog({ archive = false }) {
   const [filter, setFilter] = useState('All');
   const entries = posts.filter((post) => filter === 'All' || (post.category || 'Notes') === filter);
+  const visible = archive ? entries : entries.slice(0, homeLimit);
   return (
     <section id="blog">
       {archive ? <h1>Blog</h1> : <h2>Blog</h2>}
@@ -197,14 +199,25 @@ export function Blog({ archive = false }) {
       </div>
       <div aria-live="polite">
         {entries.length === 0 && <p className="empty">No slides available yet.</p>}
-        {entries.map(({ slug, category, title, date }) => (
+        {visible.map(({ slug, category, title, date, pdf }) => (
           <div key={slug} className="post">
             <span>{category || 'Notes'}</span>
-            <BlogLink to={`/blog/${slug}/`}>{title}</BlogLink>
+            {pdf ? (
+              <a href={pdf} type="application/pdf" target="_blank" rel="noopener noreferrer">
+                {title}
+              </a>
+            ) : (
+              <BlogLink to={`/blog/${slug}/`}>{title}</BlogLink>
+            )}
             <time dateTime={date}>{date}</time>
           </div>
         ))}
       </div>
+      {!archive && (
+        <BlogLink className="more" to="/blog/">
+          All posts →
+        </BlogLink>
+      )}
     </section>
   );
 }

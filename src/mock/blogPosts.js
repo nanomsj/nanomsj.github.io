@@ -1,9 +1,18 @@
 const publishedPosts = [
   {
+    slug: 'letter-to-2026',
+    date: '2026-12-20',
+    title: '写给 2026 年的你',
+    category: 'Life',
+    lang: 'zh-CN',
+    byline: 'ChatGPT · 2026 年 12 月 20 日',
+    markdown: 'letter-to-2026.md',
+  },
+  {
     slug: 'steak',
     date: '2026-11-09',
     title: '牛排',
-    category: 'Recipe',
+    category: 'Life',
     lang: 'zh-CN',
     body: [
       '煎牛排教程',
@@ -12,6 +21,20 @@ const publishedPosts = [
     ],
     image: '/blog-images/pan-seared-steak.jpg',
     imageAlt: '这次煎好的牛排，盛在白色餐盘里',
+  },
+  {
+    slug: 'within-family-mr',
+    date: '2026-10-23',
+    title: 'Within-Family Mendelian Randomization',
+    category: 'Paper Reading',
+    pdf: '/presentations/within-family-mr.pdf',
+  },
+  {
+    slug: 'microbiome-resilience',
+    date: '2026-09-18',
+    title: 'Microbiome Resilience: Modeling Considerations',
+    category: 'Paper Reading',
+    pdf: '/presentations/microbiome-resilience.pdf',
   },
 ];
 

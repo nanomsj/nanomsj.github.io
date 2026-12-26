@@ -4,8 +4,9 @@ import PropTypes from 'prop-types';
 import AcademicLayout from '../components/AcademicLayout';
 import PostComments from '../components/Blog/PostComments';
 import BlogLink from '../components/Blog/BlogLink';
+import MarkdownBody from '../components/Blog/MarkdownBody';
 
-const BlogPost = ({ pageContext: { post }, location }) => (
+const BlogPost = ({ pageContext: { post, article }, location }) => (
   <AcademicLayout isBlog>
     <main className="blog-column blog-page">
       <Helmet>
@@ -17,9 +18,13 @@ const BlogPost = ({ pageContext: { post }, location }) => (
       <article className="blog-article" lang={post.lang}>
         <h1>{post.title}</h1>
         <time className="timeline__period" dateTime={post.date}>
-          {post.date}
+          {post.byline || post.date}
         </time>
-        <p className="blog-body">{post.body.join('\n\n')}</p>
+        {article ? (
+          <MarkdownBody nodes={article} />
+        ) : (
+          <p className="blog-body">{post.body.join('\n\n')}</p>
+        )}
         {post.image && <img className="blog-photo" src={post.image} alt={post.imageAlt} />}
         {post.acknowledgment && <p className="blog-acknowledgment">{post.acknowledgment}</p>}
       </article>
@@ -34,7 +39,8 @@ BlogPost.propTypes = {
       slug: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       date: PropTypes.string.isRequired,
-      body: PropTypes.arrayOf(PropTypes.string).isRequired,
+      body: PropTypes.arrayOf(PropTypes.string),
+      byline: PropTypes.string,
       lang: PropTypes.string,
       image: PropTypes.string,
       imageAlt: PropTypes.string,
