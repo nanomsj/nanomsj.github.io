@@ -4,7 +4,7 @@ import AcademicLayout from '../components/AcademicLayout';
 import BlogLink from '../components/Blog/BlogLink';
 import { Blog } from '../templates/academic';
 
-const BlogPage = ({ location }) => (
+const BlogPage = ({ location, pageContext }) => (
   <AcademicLayout isBlog>
     <main className="blog-column blog-page">
       <Helmet>
@@ -13,7 +13,7 @@ const BlogPage = ({ location }) => (
       <BlogLink className="timeline__link" to="/#blog" isBack returnTo={location.state?.blogReturn}>
         ← Home
       </BlogLink>
-      <Blog archive />
+      <Blog archive category={pageContext.category} />
     </main>
   </AcademicLayout>
 );

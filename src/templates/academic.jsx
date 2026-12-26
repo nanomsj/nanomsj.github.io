@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { navigate } from 'gatsby';
 import AcademicLayout from '../components/AcademicLayout';
 import AboutImg from '../components/Image/AboutImg';
 import BlogLink from '../components/Blog/BlogLink';
@@ -13,6 +14,7 @@ import {
   projectsData,
 } from '../mock/data';
 import posts from '../mock/blogPosts';
+import { categories, archivePath } from '../mock/blogCategories';
 import clinical from '../images/clinical-trial.png';
 import volatility from '../images/volatility.png';
 
@@ -173,13 +175,19 @@ function Background() {
   );
 }
 
-const categories = [
-  ...new Set(['All', 'Presentations', ...posts.map((post) => post.category || 'Notes')]),
-];
 const homeLimit = 6;
 
-export function Blog({ archive = false }) {
-  const [filter, setFilter] = useState('All');
+export function Blog({ archive = false, category: archiveCategory = 'All' }) {
+  const [homeFilter, setHomeFilter] = useState('All');
+  const filter = archive ? archiveCategory : homeFilter;
+  function selectCategory(label) {
+    if (archive) {
+      navigate(archivePath(label), { state: { blogReturn: window.history.state?.blogReturn } });
+    } else {
+      setHomeFilter(label);
+    }
+  }
+
   const entries = posts.filter((post) => filter === 'All' || (post.category || 'Notes') === filter);
   const visible = archive ? entries : entries.slice(0, homeLimit);
   return (
@@ -191,7 +199,7 @@ export function Blog({ archive = false }) {
             key={label}
             type="button"
             aria-pressed={filter === label}
-            onClick={() => setFilter(label)}
+            onClick={() => selectCategory(label)}
           >
             {label}
           </button>
@@ -214,8 +222,12 @@ export function Blog({ archive = false }) {
         ))}
       </div>
       {!archive && (
-        <BlogLink className="more" to="/blog/">
-          All posts →
+        <BlogLink
+          className="more"
+          to={archivePath(filter)}
+          aria-label={filter === 'All' ? 'All posts' : `All posts in ${filter}`}
+        >
+          All
         </BlogLink>
       )}
     </section>

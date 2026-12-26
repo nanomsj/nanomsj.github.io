@@ -3,6 +3,7 @@ const fs = require('fs');
 const unified = require('unified');
 const remarkParse = require('remark-parse');
 const posts = require('./src/mock/blogPosts');
+const { categories, archivePath } = require('./src/mock/blogCategories');
 
 // Parse only at build time. Keep the article out of the homepage bundle.
 function readArticle(file) {
@@ -30,6 +31,16 @@ function readArticle(file) {
 }
 
 exports.createPages = ({ actions }) => {
+  categories
+    .filter((category) => category !== 'All')
+    .forEach((category) => {
+      actions.createPage({
+        path: archivePath(category),
+        component: path.resolve('./src/pages/blog.js'),
+        context: { category },
+      });
+    });
+
   posts.forEach((post) => {
     if (post.pdf) return;
     actions.createPage({
