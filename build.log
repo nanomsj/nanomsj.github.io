@@ -2,32 +2,32 @@
 > gatsby-simplefolio@1.0.0 build
 > gatsby build --prefix-paths
 
-success open and validate gatsby-configs, load plugins - 0.228s
+success open and validate gatsby-configs, load plugins - 0.194s
 success onPreInit - 0.002s
-success initialize cache - 0.020s
-success copy gatsby files - 0.021s
-success Compiling Gatsby Functions - 0.155s
-success onPreBootstrap - 0.159s
-success createSchemaCustomization - 0.004s
+success initialize cache - 0.022s
+success copy gatsby files - 0.035s
+success Compiling Gatsby Functions - 0.177s
+success onPreBootstrap - 0.182s
+success createSchemaCustomization - 0.003s
 success Checking for changed pages - 0.000s
-success source and transform nodes - 0.033s
-success building schema - 0.218s
-success createPages - 0.023s
-success createPagesStatefully - 0.029s
+success source and transform nodes - 0.037s
+success building schema - 0.365s
+success createPages - 0.026s
+success createPagesStatefully - 0.030s
 info Total nodes: 43, SitePage nodes: 6 (use --verbose for breakdown)
 success Checking for changed pages - 0.000s
-success update schema - 0.040s
+success update schema - 0.041s
 success onPreExtractQueries - 0.000s
-success extract queries from components - 0.162s
-success write out redirect data - 0.002s
+success extract queries from components - 0.194s
+success write out redirect data - 0.001s
 success onPostBootstrap - 0.000s
-info bootstrap finished - 1.901s
+info bootstrap finished - 2.504s
 warning You can't use childImageSharp together with density-m.svg — use publicURL instead. The childImageSharp portion of the query in this file will return null:
 undefined
 warning [gatsby-transformer-sharp] The "fixed" and "fluid" resolvers are now deprecated. Switch to "gatsby-plugin-image" for better performance and a simpler API. See https://gatsby.dev/migrate-images to learn how.
-success run static queries - 0.050s - 1/1 19.82/s
-success run page queries - 0.006s - 6/6 980.23/s
-success write out requires - 0.006s
+success run static queries - 0.060s - 1/1 16.59/s
+success run page queries - 0.003s - 6/6 2189.33/s
+success write out requires - 0.003s
 warning `isModuleDeclaration` has been deprecated, please migrate to `isImportOrExportDeclaration`
     at isModuleDeclaration (/home/runner/work/nanomsj.github.io/nanomsj.github.io/node_modules/@babel/types/lib/validators/generated/index.js:2793:35)
     at PluginPass.Program (/home/runner/work/nanomsj.github.io/nanomsj.github.io/node_modules/babel-plugin-lodash/lib/index.js:102:44)
@@ -61,13 +61,13 @@ despite it was not able to fulfill desired ordering with these modules:
  * css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[11].oneOf[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[11].oneOf[1].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[11].oneOf[1].use[3]!./src/style/academic.scss
    - couldn't fulfill desired order of chunk group(s) component---src-pages-blog-js, component---src-templates-blog-post-jsx
    - while fulfilling desired order of chunk group(s) component---src-pages-index-js
-success Building production JavaScript and CSS bundles - 3.881s
+success Building production JavaScript and CSS bundles - 4.414s
 success Rewriting compilation hashes - 0.004s
-success Writing page-data.json files to public directory - 0.004s - 6/6 1629.62/s
-success Building HTML renderer - 0.586s
-success Building static HTML for pages - 0.060s - 6/6 99.19/s
+success Writing page-data.json files to public directory - 0.005s - 6/6 1273.43/s
+success Building HTML renderer - 0.597s
+success Building static HTML for pages - 0.056s - 6/6 107.56/s
 success onPostBuild - 0.000s
-success Caching JavaScript and CSS webpack compilation - 3.454s
-success Caching HTML renderer compilation - 2.862s
-info Done building in 9.344090762 sec
-workflow_sha: 192c6efbb4a4dae00b25b1d61647c51da3935212
+success Caching JavaScript and CSS webpack compilation - 5.556s
+success Caching HTML renderer compilation - 4.954s
+info Done building in 12.605223577 sec
+workflow_sha: 02c8b348b0cf6de3b7736dd399eade32e4e0c7cf
