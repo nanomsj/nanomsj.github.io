@@ -227,7 +227,7 @@ export function Blog({ archive = false, category: archiveCategory = 'All' }) {
           to={archivePath(filter)}
           aria-label={filter === 'All' ? 'All posts' : `All posts in ${filter}`}
         >
-          All
+          All →
         </BlogLink>
       )}
     </section>
