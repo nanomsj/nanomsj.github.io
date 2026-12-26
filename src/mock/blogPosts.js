@@ -25,7 +25,7 @@ const publishedPosts = [
   {
     slug: 'within-family-mr',
     date: '2026-10-23',
-    title: 'Within-Family Mendelian Randomization',
+    title: 'Within-Family Mendelian Randomization and Sibship GWAS',
     category: 'Paper Reading',
     pdf: '/presentations/within-family-mr.pdf',
   },
