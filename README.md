@@ -14,6 +14,8 @@ Built with [Gatsby](https://www.gatsbyjs.com/)
 
 26.11.09 Add Blog that you can leave some comments. My first blog for cooking is uploaded. 
 
+26.12.26 Redesigned the homepage and blog with a lighter academic layout, a new M logo inspired by two distribution curves, and a Paper Reading category for future slides.
+
 ## Special Thanks
 
 - [bchiang7/v4](https://github.com/bchiang7/v4) — Reference for color scheme.
