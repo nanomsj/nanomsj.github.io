@@ -1,0 +1,102 @@
+import React, { useEffect, useState } from 'react';
+import { Helmet } from 'react-helmet';
+import { headData } from '../mock/data';
+import densityMark from '../images/density-m.svg';
+import '../style/academic.scss';
+
+const sections = ['About', 'Education', 'Projects', 'Experience', 'Blog', 'Contact'];
+
+function Navigation({ isBlog }) {
+  const home = isBlog ? '/' : '';
+  const [active, setActive] = useState(isBlog ? 'Blog' : 'About');
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (isBlog) return undefined;
+    const update = () => {
+      const bottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const target = sections.find((label) => window.location.hash === `#${label.toLowerCase()}`);
+      if (
+        bottom &&
+        target &&
+        document.getElementById(target.toLowerCase()).getBoundingClientRect().top >= 50
+      ) {
+        setActive(target);
+        return;
+      }
+      const current = sections.filter(
+        (label) => document.getElementById(label.toLowerCase()).getBoundingClientRect().top <= 140,
+      );
+      setActive(bottom ? 'Contact' : current.pop() || 'About');
+    };
+    update();
+    window.addEventListener('scroll', update);
+    window.addEventListener('hashchange', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('hashchange', update);
+    };
+  }, [isBlog]);
+  return (
+    <header>
+      <nav aria-label="Main">
+        <a
+          href={`${home}#about`}
+          className="density"
+          aria-label="Shijia Min, home"
+          onClick={() => setOpen(false)}
+        >
+          <img src={densityMark} width="48" height="48" alt="" />
+        </a>
+        <button
+          type="button"
+          className="menu"
+          aria-expanded={open}
+          aria-controls="sections"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Close' : 'Menu'}
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <path d={open ? 'M3 3 17 17M3 17 17 3' : 'M1 4H19M1 10H19M1 16H19'} />
+          </svg>
+        </button>
+        <div id="sections" className="nav-items">
+          {sections.map((label) => (
+            <a
+              key={label}
+              href={`${home}#${label.toLowerCase()}`}
+              onClick={() => {
+                setOpen(false);
+                setActive(label);
+              }}
+              aria-current={active === label ? 'location' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+export default function AcademicLayout({ isBlog = false, children }) {
+  return (
+    <div className="academic">
+      <Helmet bodyAttributes={{ class: 'academic-body' }}>
+        <html lang={headData.lang || 'en'} />
+        <title>{headData.title}</title>
+        <meta name="description" content={headData.description} />
+      </Helmet>
+      <Navigation isBlog={isBlog} />
+      {children}
+    </div>
+  );
+}

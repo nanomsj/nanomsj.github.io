@@ -56,6 +56,13 @@ export const educationData = [
 export const experienceData = [
   {
     id: uuidv4(),
+    company: 'Peking University',
+    role: 'Part-time Student Counselor',
+    period: 'Sep. 2026 – Present',
+    details: [],
+  },
+  {
+    id: uuidv4(),
     company: 'Sino Boson Technical Company',
     role: 'AI Application Engineer',
     period: 'Aug. 2026',

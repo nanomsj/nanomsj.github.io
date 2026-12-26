@@ -77,3 +77,4 @@ const Contact = () => {
 };
 
 export default Contact;
+export { iconMap as networkIcons, WechatIcon };

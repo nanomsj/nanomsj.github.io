@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round">
+  <style>
+    .left { stroke: #185375 }
+    .right { stroke: #4986ab }
+    @media (prefers-color-scheme: dark) {
+      .left { stroke: #e3f3ff }
+      .right { stroke: #88c3ea }
+    }
+  </style>
+  <path class="right" d="M8 26C18 26 16 9 22 9S24 26 30 26" stroke-width="3.4"/>
+  <path class="left" d="M2 26C7 26 4 5 10 5S13 26 24 26" stroke-width="3.6"/>
+</svg>
