@@ -174,7 +174,7 @@ function Background() {
 }
 
 const categories = [
-  ...new Set(['All', 'Paper Reading', ...posts.map((post) => post.category || 'Notes')]),
+  ...new Set(['All', 'Presentations', ...posts.map((post) => post.category || 'Notes')]),
 ];
 const homeLimit = 6;
 

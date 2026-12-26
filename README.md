@@ -6,7 +6,7 @@ Built with [Gatsby](https://www.gatsbyjs.com/).
 
 ## Updates
 
-26.12.26 Redesigned the homepage and blog with a lighter academic layout, a new M logo inspired by two distribution curves, and a Paper Reading category for future slides.
+26.12.26 Redesigned the homepage and blog with a lighter academic layout, a new M logo inspired by two distribution curves, and a Presentations category for slides.
 
 ## Special Thanks
 

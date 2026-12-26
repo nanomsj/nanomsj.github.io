@@ -26,14 +26,14 @@ const publishedPosts = [
     slug: 'within-family-mr',
     date: '2026-10-23',
     title: 'Within-Family Mendelian Randomization and Sibship GWAS',
-    category: 'Paper Reading',
+    category: 'Presentations',
     pdf: '/presentations/within-family-mr.pdf',
   },
   {
     slug: 'microbiome-resilience',
     date: '2026-09-18',
     title: 'Microbiome Resilience: Modeling Considerations',
-    category: 'Paper Reading',
+    category: 'Presentations',
     pdf: '/presentations/microbiome-resilience.pdf',
   },
 ];
