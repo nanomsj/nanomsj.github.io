@@ -2,32 +2,32 @@
 > gatsby-simplefolio@1.0.0 build
 > gatsby build --prefix-paths
 
-success open and validate gatsby-configs, load plugins - 0.181s
+success open and validate gatsby-configs, load plugins - 0.159s
 success onPreInit - 0.002s
-success initialize cache - 0.023s
-success copy gatsby files - 0.042s
-success Compiling Gatsby Functions - 0.173s
-success onPreBootstrap - 0.178s
+success initialize cache - 0.018s
+success copy gatsby files - 0.037s
+success Compiling Gatsby Functions - 0.131s
+success onPreBootstrap - 0.134s
 success createSchemaCustomization - 0.002s
 success Checking for changed pages - 0.000s
-success source and transform nodes - 0.041s
-success building schema - 0.243s
-success createPages - 0.003s
-success createPagesStatefully - 0.026s
-info Total nodes: 40, SitePage nodes: 3 (use --verbose for breakdown)
+success source and transform nodes - 0.031s
+success building schema - 0.174s
+success createPages - 0.019s
+success createPagesStatefully - 0.023s
+info Total nodes: 41, SitePage nodes: 4 (use --verbose for breakdown)
 success Checking for changed pages - 0.000s
-success update schema - 0.040s
+success update schema - 0.030s
 success onPreExtractQueries - 0.000s
-success extract queries from components - 0.184s
+success extract queries from components - 0.151s
 success write out redirect data - 0.001s
 success onPostBootstrap - 0.000s
-info bootstrap finished - 2.002s
+info bootstrap finished - 1.565s
 warning You can't use childImageSharp together with density-m.svg — use publicURL instead. The childImageSharp portion of the query in this file will return null:
 undefined
 warning [gatsby-transformer-sharp] The "fixed" and "fluid" resolvers are now deprecated. Switch to "gatsby-plugin-image" for better performance and a simpler API. See https://gatsby.dev/migrate-images to learn how.
-success run static queries - 0.055s - 1/1 18.02/s
-success run page queries - 0.003s - 3/3 1106.02/s
-success write out requires - 0.006s
+success run static queries - 0.062s - 1/1 16.01/s
+success run page queries - 0.007s - 4/4 581.02/s
+success write out requires - 0.005s
 warning `isModuleDeclaration` has been deprecated, please migrate to `isImportOrExportDeclaration`
     at isModuleDeclaration (/home/runner/work/nanomsj.github.io/nanomsj.github.io/node_modules/@babel/types/lib/validators/generated/index.js:2793:35)
     at PluginPass.Program (/home/runner/work/nanomsj.github.io/nanomsj.github.io/node_modules/babel-plugin-lodash/lib/index.js:102:44)
@@ -37,13 +37,13 @@ warning ./.cache/gatsby-browser-entry.js
 Attempted import error: 'push' is not exported from 'gatsby-link' (imported as 'push').
 warning ./.cache/gatsby-browser-entry.js
 Attempted import error: 'replace' is not exported from 'gatsby-link' (imported as 'replace').
-success Building production JavaScript and CSS bundles - 4.492s
-success Rewriting compilation hashes - 0.004s
-success Writing page-data.json files to public directory - 0.004s - 3/3 681.04/s
-success Building HTML renderer - 0.628s
-success Building static HTML for pages - 0.047s - 3/3 63.49/s
+success Building production JavaScript and CSS bundles - 3.392s
+success Rewriting compilation hashes - 0.003s
+success Writing page-data.json files to public directory - 0.003s - 4/4 1160.20/s
+success Building HTML renderer - 0.479s
+success Building static HTML for pages - 0.051s - 4/4 78.68/s
 success onPostBuild - 0.000s
-success Caching JavaScript and CSS webpack compilation - 5.640s
-success Caching HTML renderer compilation - 5.007s
-info Done building in 12.249088911 sec
-workflow_sha: 24dcc36e20e1ff81e4958fde7f8f29fd033a1b68
+success Caching JavaScript and CSS webpack compilation - 3.832s
+success Caching HTML renderer compilation - 3.350s
+info Done building in 8.930812895 sec
+workflow_sha: aefb5c717c79564ecc28dbef3239f6dd6e8a7f70
