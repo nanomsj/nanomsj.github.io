@@ -18,7 +18,6 @@ Built with [Gatsby](https://www.gatsbyjs.com/)
 
 ## Special Thanks
 
-- [bchiang7/v4](https://github.com/bchiang7/v4) — Reference for color scheme.
 - I use @xiaomi MiMo-V2.6-Flash to help with coding at first. Then, in Nov. 2026, I turned to @openai [codex](https://github.com/openai/codex). 
 
 ## License
