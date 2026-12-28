@@ -1,7 +1,8 @@
 import './src/style/main.scss';
+import { animateArticle } from './src/components/Blog/motion';
 
-// Gatsby discovers this browser API by its named export.
-// eslint-disable-next-line import/prefer-default-export
+export const onRouteUpdate = ({ location }) => animateArticle(location.pathname);
+
 export const shouldUpdateScroll = ({ routerProps: { location } }) => {
   const scrollY = location.state?.blogScrollY;
   if (!Number.isFinite(scrollY)) return true;

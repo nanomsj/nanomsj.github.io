@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { headData } from '../mock/data';
-import densityMark from '../images/density-m.svg';
+import DensityMark from './DensityMark';
 import '../style/academic.scss';
 
 const sections = ['About', 'Education', 'Projects', 'Experience', 'Blog', 'Contact'];
@@ -10,6 +10,21 @@ function Navigation({ isBlog }) {
   const home = isBlog ? '/' : '';
   const [active, setActive] = useState(isBlog ? 'Blog' : 'About');
   const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const items = useRef(null);
+  useEffect(() => {
+    const bar = items.current;
+    const link = bar.children[sections.indexOf(preview || active)];
+    const position = () => {
+      if (!link.offsetWidth) return;
+      bar.style.setProperty('--marker-x', `${link.offsetLeft}px`);
+      bar.style.setProperty('--marker-width', `${link.offsetWidth}px`);
+    };
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [active, preview]);
   useEffect(() => {
     if (isBlog) return undefined;
     const update = () => {
@@ -46,7 +61,7 @@ function Navigation({ isBlog }) {
           aria-label="Shijia Min, home"
           onClick={() => setOpen(false)}
         >
-          <img src={densityMark} width="48" height="48" alt="" />
+          <DensityMark />
         </a>
         <button
           type="button"
@@ -67,12 +82,16 @@ function Navigation({ isBlog }) {
             <path d={open ? 'M3 3 17 17M3 17 17 3' : 'M1 4H19M1 10H19M1 16H19'} />
           </svg>
         </button>
-        <div id="sections" className="nav-items">
+        <div id="sections" className="nav-items" ref={items} onMouseLeave={() => setPreview(null)}>
           {sections.map((label) => (
             <a
               key={label}
               href={`${home}#${label.toLowerCase()}`}
+              onMouseEnter={() => setPreview(label)}
+              onFocus={() => setPreview(label)}
+              onBlur={() => setPreview(null)}
               onClick={() => {
+                setPreview(null);
                 setOpen(false);
                 setActive(label);
               }}

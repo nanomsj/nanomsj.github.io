@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { navigate } from 'gatsby';
 import AcademicLayout from '../components/AcademicLayout';
 import AboutImg from '../components/Image/AboutImg';
 import BlogLink from '../components/Blog/BlogLink';
+import { animateList, rememberList } from '../components/Blog/motion';
 import { networkIcons, WechatIcon } from '../components/Contact/Contact';
 import {
   aboutData,
@@ -179,10 +180,14 @@ const homeLimit = 6;
 
 export function Blog({ archive = false, category: archiveCategory = 'All' }) {
   const [homeFilter, setHomeFilter] = useState('All');
+  const list = useRef(null);
   const filter = archive ? archiveCategory : homeFilter;
   function selectCategory(label) {
+    if (filter === label) return;
+    const path = archive ? archivePath(label) : window.location.pathname;
+    rememberList(list.current, path, label);
     if (archive) {
-      navigate(archivePath(label), { state: { blogReturn: window.history.state?.blogReturn } });
+      navigate(path, { state: { blogReturn: window.history.state?.blogReturn } });
     } else {
       setHomeFilter(label);
     }
@@ -205,10 +210,16 @@ export function Blog({ archive = false, category: archiveCategory = 'All' }) {
           </button>
         ))}
       </div>
-      <div aria-live="polite">
+      <div
+        aria-live="polite"
+        ref={(node) => {
+          list.current = node;
+          if (node) animateList(node, filter);
+        }}
+      >
         {entries.length === 0 && <p className="empty">No slides available yet.</p>}
         {visible.map(({ slug, category, title, date, pdf }) => (
-          <div key={slug} className="post">
+          <div key={slug} className="post" data-slug={slug}>
             <span>{category || 'Notes'}</span>
             {pdf ? (
               <a href={pdf} type="application/pdf" target="_blank" rel="noopener noreferrer">

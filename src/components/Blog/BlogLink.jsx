@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, navigate } from 'gatsby';
+import { rememberTitle } from './motion';
 
 const BlogLink = ({ to, returnTo, isBack = false, children, ...props }) => (
   <Link
@@ -18,6 +19,7 @@ const BlogLink = ({ to, returnTo, isBack = false, children, ...props }) => (
       }
 
       event.preventDefault();
+      if (event.currentTarget.closest('.post')) rememberTitle(event.currentTarget, to);
       const { pathname, search, hash } = window.location;
       const state = returnTo
         ? { blogScrollY: returnTo.scrollY, blogReturn: returnTo.previous }
