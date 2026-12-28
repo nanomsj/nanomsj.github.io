@@ -20,8 +20,8 @@ import clinical from '../images/clinical-trial.png';
 import volatility from '../images/volatility.png';
 
 const figures = {
-  'clinical-trial.png': clinical,
-  'volatility.png': volatility,
+  'clinical-trial.png': { src: clinical, width: 1159, height: 884 },
+  'volatility.png': { src: volatility, width: 699, height: 581 },
 };
 const icons = {
   mail: (
@@ -94,7 +94,7 @@ function Projects() {
       {projectsData.map(({ title, img, info, info2, pdf }) => (
         <article key={title} className="project">
           <div className="project-figure">
-            <img src={figures[img]} alt={title} />
+            <img {...figures[img]} alt={title} />
           </div>
           <div>
             <h3>{title}</h3>

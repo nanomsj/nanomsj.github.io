@@ -1,7 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { navigate } from 'gatsby';
 import { Helmet } from 'react-helmet';
 import { headData } from '../mock/data';
 import DensityMark from './DensityMark';
+import {
+  cancelSectionScroll,
+  queueSectionScroll,
+  scrollingTo,
+  scrollToSection,
+} from '../utils/sectionScroll';
 import '../style/academic.scss';
 
 const sections = ['About', 'Education', 'Projects', 'Experience', 'Blog', 'Contact'];
@@ -12,6 +19,22 @@ function Navigation({ isBlog }) {
   const [open, setOpen] = useState(false);
   const [preview, setPreview] = useState(null);
   const items = useRef(null);
+  const visit = (event, label) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    setOpen(false);
+    setPreview(null);
+    setActive(label);
+    const { hash } = event.currentTarget;
+    if (isBlog) {
+      queueSectionScroll(hash);
+      navigate(`/${hash}`);
+    } else {
+      if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+      scrollToSection(hash);
+    }
+  };
   useEffect(() => {
     const bar = items.current;
     const link = bar.children[sections.indexOf(preview || active)];
@@ -28,9 +51,16 @@ function Navigation({ isBlog }) {
   useEffect(() => {
     if (isBlog) return undefined;
     const update = () => {
+      // Keep the indicator on the destination while passing intermediate sections.
+      const destination = scrollingTo();
+      const hash = destination || window.location.hash;
+      const target = sections.find((label) => hash === `#${label.toLowerCase()}`);
+      if (destination) {
+        setActive(target);
+        return;
+      }
       const bottom =
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const target = sections.find((label) => window.location.hash === `#${label.toLowerCase()}`);
       if (
         bottom &&
         target &&
@@ -48,6 +78,7 @@ function Navigation({ isBlog }) {
     window.addEventListener('scroll', update);
     window.addEventListener('hashchange', update);
     return () => {
+      cancelSectionScroll();
       window.removeEventListener('scroll', update);
       window.removeEventListener('hashchange', update);
     };
@@ -59,7 +90,7 @@ function Navigation({ isBlog }) {
           href={`${home}#about`}
           className="density"
           aria-label="Shijia Min, home"
-          onClick={() => setOpen(false)}
+          onClick={(event) => visit(event, 'About')}
         >
           <DensityMark />
         </a>
@@ -90,11 +121,7 @@ function Navigation({ isBlog }) {
               onMouseEnter={() => setPreview(label)}
               onFocus={() => setPreview(label)}
               onBlur={() => setPreview(null)}
-              onClick={() => {
-                setPreview(null);
-                setOpen(false);
-                setActive(label);
-              }}
+              onClick={(event) => visit(event, label)}
               aria-current={active === label ? 'location' : undefined}
             >
               {label}
