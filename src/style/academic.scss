@@ -10,11 +10,13 @@ body.academic-body {
   --link: #235f86;
   --hairline: #d8dfe1;
   --paper: #fcfbf8;
+  --paper-background: var(--paper) url('../images/paper-faint.webp');
   --width: min(104rem, 88%);
   --serif: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
   font: 1.7rem/1.65 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
-  background: var(--paper);
+  background: var(--paper-background);
 
   nav,
   main {
@@ -26,7 +28,7 @@ body.academic-body {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--paper);
+    background: var(--paper-background);
     border-bottom: 1px solid var(--hairline);
   }
 
@@ -568,7 +570,7 @@ body.academic-body {
       top: 100%;
       inset-inline: 0;
       padding: 0.6rem 2rem 1rem;
-      background: var(--paper);
+      background: var(--paper-background);
       border-bottom: 1px solid var(--hairline);
       display: grid;
       grid-template-columns: 1fr 1fr;
